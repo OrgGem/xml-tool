@@ -1,0 +1,4 @@
+interface:
+  display_name: "XMLTool Agent"
+  short_description: "Search and safely modify XML with xmltool"
+  default_prompt: "Use $xmltool-agent to safely search, preview, replace, or delete XML content in this project."

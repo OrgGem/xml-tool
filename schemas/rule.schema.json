@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xmltool.local/schemas/rule.schema.json",
+  "title": "xmltool structured rule",
+  "type": "object",
+  "required": ["version", "select"],
+  "properties": {
+    "version": { "const": 1 },
+    "paths": { "type": "array", "items": { "type": "string" } },
+    "include": { "type": "array", "items": { "type": "string" } },
+    "exclude": { "type": "array", "items": { "type": "string" } },
+    "select": {
+      "type": "object",
+      "required": ["pattern", "scopes"],
+      "properties": {
+        "pattern": { "type": "string", "minLength": 1 },
+        "mode": { "enum": ["literal", "regex"] },
+        "flags": { "type": "string" },
+        "ignoreCase": { "type": "boolean" },
+        "wholeWord": { "type": "boolean" },
+        "scopes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/scope" },
+          "minItems": 1
+        },
+        "xpath": { "type": "string" },
+        "namespaces": { "type": "object", "additionalProperties": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "where": { "$ref": "#/$defs/condition" },
+    "action": {
+      "oneOf": [
+        { "type": "object", "properties": { "type": { "const": "search" } }, "required": ["type"] },
+        { "type": "object", "properties": { "type": { "const": "replace" }, "with": { "type": "string" } }, "required": ["type", "with"] },
+        { "type": "object", "properties": { "type": { "const": "delete" }, "target": { "enum": ["match", "value", "attribute", "node", "unwrap"] } }, "required": ["type"] }
+      ]
+    }
+  },
+  "$defs": {
+    "scope": { "enum": ["element-name", "attribute-name", "attribute-value", "text", "cdata", "comment", "raw"] },
+    "leaf": {
+      "type": "object",
+      "required": ["scope"],
+      "properties": {
+        "scope": { "oneOf": [{ "$ref": "#/$defs/scope" }, { "type": "array", "items": { "$ref": "#/$defs/scope" } }] },
+        "attribute": { "type": "string" },
+        "element": { "type": "string" },
+        "keyword": { "type": "string" },
+        "equals": { "type": "string" },
+        "regex": { "type": "string" },
+        "flags": { "type": "string" },
+        "ignoreCase": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "condition": {
+      "oneOf": [
+        { "type": "object", "required": ["all"], "properties": { "all": { "type": "array", "items": { "$ref": "#/$defs/condition" } } } },
+        { "type": "object", "required": ["any"], "properties": { "any": { "type": "array", "items": { "$ref": "#/$defs/condition" } } } },
+        { "type": "object", "required": ["not"], "properties": { "not": { "$ref": "#/$defs/condition" } } },
+        { "$ref": "#/$defs/leaf" }
+      ]
+    }
+  },
+  "additionalProperties": false
+}

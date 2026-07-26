@@ -1,0 +1,80 @@
+{
+  "name": "xmltool",
+  "version": "0.2.1",
+  "description": "Lossless XML search, replace, and delete CLI/TUI for Windows and automation agents",
+  "type": "module",
+  "bin": {
+    "xmltool": "dist/cli/main.js"
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "examples",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check src tests vitest.config.ts",
+    "format": "biome format --write src tests vitest.config.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "dev": "tsx src/cli/main.ts",
+    "start": "node dist/cli/main.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "keywords": [
+    "xml",
+    "search",
+    "replace",
+    "tui",
+    "mcp"
+  ],
+  "license": "MIT",
+  "packageManager": "pnpm@9.15.1",
+  "pnpm": {
+    "overrides": {
+      "@hono/node-server": "2.0.11"
+    }
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@xmldom/xmldom": "^0.9.10",
+    "ajv": "^8.20.0",
+    "commander": "^15.0.0",
+    "diff": "^9.0.0",
+    "fast-glob": "^3.3.3",
+    "fontoxpath": "^3.34.0",
+    "ignore": "^7.0.6",
+    "ink": "^7.1.1",
+    "picocolors": "^1.1.1",
+    "react": "^19.2.8",
+    "saxes": "^6.0.0",
+    "write-file-atomic": "^8.0.0",
+    "yaml": "^2.9.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.5",
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.17",
+    "@types/write-file-atomic": "^4.0.3",
+    "@vitest/coverage-v8": "^4.1.10",
+    "fast-check": "^4.9.0",
+    "ink-testing-library": "^4.0.0",
+    "tsx": "^4.23.1",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  }
+}

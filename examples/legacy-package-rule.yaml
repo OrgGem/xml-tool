@@ -1,0 +1,31 @@
+version: 1
+paths:
+  - .
+include:
+  - "**/*.xml"
+  - "**/*.csproj"
+exclude:
+  - "**/node_modules/**"
+
+select:
+  xpath: //PackageReference
+  scopes:
+    - attribute-value
+  pattern: ^Legacy\.
+  mode: regex
+  flags: i
+
+where:
+  all:
+    - scope: attribute-value
+      attribute: Include
+      regex: ^Legacy\.
+      flags: i
+    - not:
+        scope: attribute-value
+        attribute: PrivateAssets
+        equals: all
+
+action:
+  type: replace
+  with: Modern.
